@@ -1,94 +1,117 @@
-# Clonus · Digital health twin
+# Clonus - Your Digital Health Twin
 
-A Django prototype for exploring how changes to a fictional profile affect a rule-based score. The dashboard pairs the score with reasons and lifestyle suggestions so users can trace a change back to the input.
+### Team Name: TechTogether 
 
-**Python · Django · SQLite**
+### Team Members:
+* Roshan Patil (Team Leader)
+* Neha Chandele
+* Shreya Nikam
+* Bhagyashree Mistari
 
-## Why I built this
+---
 
-I wanted someone changing a fictional daily routine to see which input changed the dashboard and why. A single score hides that information. Clonus keeps the reasons alongside the score and computes suggestions separately, so a user can inspect the logic behind each output.
+## 📖 Project Abstract
 
-## How it works
+Clonus is an innovative health-tech prototype designed to combat the growing issue of lifestyle-related chronic diseases. Many people struggle to understand the slow, cumulative impact of their daily habits on their long-term health. Clonus addresses this by creating a personalized **"Digital Twin"**—an AI-powered projection of a user's future health.
 
-| Source | Responsibility |
-| --- | --- |
-| [twin_app/urls.py](twin_app/urls.py) | Maps registration, dashboard and profile update routes. |
-| [twin_app/models.py](twin_app/models.py) | Stores profile fields in `PatientProfile`. |
-| [twin_app/views.py](twin_app/views.py) | Handles registration and updates, then prepares dashboard responses. |
-| [twin_app/health_logic.py](twin_app/health_logic.py) | Starts at 100, applies rule-based deductions and returns reasons and tips. |
+By inputting their daily lifestyle and health data, users receive a dynamic, visualized health score and a projection of their physical well-being over time. The application features an interactive simulation model that allows users to see how positive changes (like improved sleep or diet) can alter their future health trajectory. Clonus isn't just a predictor; it's a proactive health companion that provides actionable, AI-driven recommendations to empower users to take control of their health today for a better tomorrow.
 
-## Design decisions and trade-offs
+---
 
-`PatientProfile` stores the original measurements. The views decode form submissions from JSON, save the profile and call Python functions for the dashboard. Keeping calculations in `health_logic.py` means a rule can be checked without clicking through the interface.
+## 🛠️ Tech Stack
 
-The scoring function starts at 100 and clamps the result at zero. A separate recommendation function uses its own conditions. The distinction is visible when a profile triggers a suggestion without a score deduction.
+### Backend
+* **Python:** The core programming language.
+* **Django:** The web framework used to structure the application.
 
-## Example experiment
+### Frontend
+* **HTML5:** For the structure of all web pages.
+* **CSS3:** For all custom styling, layouts, and responsiveness.
+* **JavaScript (ES6):** For client-side interactivity, including the multi-step form, sliders, and dynamic chart updates.
+* **Chart.js:** For data visualization of the health score gauge.
+* **Font Awesome:** For icons used throughout the UI.
 
-Compare two fictional profiles with identical inputs except for step count. The step rule is a useful example because the score threshold and the suggestion threshold differ. These values describe the software only and carry no medical recommendation.
+### Database
+* **SQLite:** The default Django database used for rapid prototyping and storing user profile data.
 
-## Local setup
+---
 
-### 1. Get the source
+## 📊 Dataset Used
 
-```sh
-git clone https://github.com/itsroshan09/Clonus.git
-cd Clonus
-```
+This project does not use any external, pre-existing datasets. For the "Health Trajectory" demonstration featuring the user "Roshan," a **static, pre-assumed dataset** was created within the application's frontend. This dataset was designed to realistically simulate a 10-month health progression based on factors like poor diet and lack of exercise.
 
-### 2. Isolate the Python environment
+---
 
-Use a fresh virtual environment with Python 3.10. In a disposable working copy, point the SQLite database in `clonus_project/settings.py` at a new local file so the demo starts without existing records.
+## 🚀 Getting Started
 
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+### Installation & Setup
 
-On macOS or Linux run `python3.10 -m venv .venv` and `source .venv/bin/activate`. Set the SQLite `NAME` to `BASE_DIR / "demo.sqlite3"` in your local settings and keep that file out of version control.
+Follow these steps to get the project running on your local machine.
 
-### 3. Install and initialize
+**Prerequisites:**
+* Python 3.8 or higher
 
-```sh
-python -m pip install -r requirements.txt
-python manage.py check
-python manage.py migrate
-python manage.py runserver
-```
+**Steps:**
 
-Open [localhost:8000](http://127.0.0.1:8000/) and use synthetic records. The dependency versions are listed in [requirements.txt](requirements.txt).
+1.  **Clone or Unzip the Project:**
+    Download and unzip the project folder.
 
-### 4. Prepare test data
+2.  **Navigate to the Project Directory:**
+    Open a terminal and navigate into the project's root folder (the one containing `manage.py`).
+    ```bash
+    cd path/to/clonus_project
+    ```
 
-Open `/register/` and use an invented name and a unique address such as `demo@example.invalid`. Record the baseline values before making edits. The update route uses `/update/<profile_id>/`.
+3.  **Create and Activate a Virtual Environment:**
+    * Create the environment:
+        ```bash
+        python -m venv venv
+        ```
+    * Activate it:
+        * On Windows: `venv\Scripts\activate`
+        * On macOS/Linux: `source venv/bin/activate`
 
-## Walkthrough
+4.  **Install Dependencies:**
+    Install all required packages using the `requirements.txt` file.
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-Open `/register/` and enter a fictional profile. Find it under `/dashboard/`, record the score and edit one value at a time. Compare the explanation with the relevant condition in `calculate_health_score`.
+5.  **Run Database Migrations:**
+    This command sets up the necessary database tables.
+    ```bash
+    python manage.py migrate
+    ```
 
-## What to verify
+6.  **Create a Superuser (for Admin Access):**
+    This allows you to log in to the Django admin panel.
+    ```bash
+    python manage.py createsuperuser
+    ```
 
-These are manual checks for a local build.
+7.  **Run the Development Server:**
+    You're all set!
+    ```bash
+    python manage.py runserver
+    ```
+    The project will be available at **http://127.0.0.1:8000/**.
 
-| Scenario | What to inspect |
-| --- | --- |
-| Change only steps from 4,999 to 5,000 | The 15-point step deduction stops applying. A suggestion can remain because it uses 7,500. |
-| Change sleep from 5.9 to 6 hours | The rule switches from a 20-point deduction to a 10-point deduction. |
-| Edit one profile | Confirm the same profile ID is updated and the dashboard reflects the new values. |
+---
 
-## What I would improve next
+## 📋 How to Use the Application
 
-Add boundary tests for each rule, version the rule set and store dated observations separately from identity. That would make it possible to distinguish a change in inputs from a change in the calculation. Any real health application would also need clinical validation and stronger privacy controls.
+1.  **Visit the Landing Page:** The main page provides an overview of the project.
+2.  **Enter the App:** Click on **"Try Model"** to go to the main application hub.
+3.  **Register a New User:** Click **"Register New User"** and fill out the interactive, multi-step form with health details.
+4.  **View Personalized Dashboard:** After submission, you'll be redirected to a personal dashboard showing your calculated **Health Score**, key impact factors, and AI-driven recommendations.
+5.  **Explore the User List:** Navigate to the main dashboard to see a list of all registered users.
+6.  **View the "Roshan" Demo:** From the user list dashboard, click **"Show Health Model"** to see the interactive 10-month health trajectory simulation.
+7.  **Edit a Profile:** Click on any user to view their dashboard, then click the **"Edit Details"** button to update their information using the pre-filled form.
 
-## Interpretation
+---
 
-The score is a demonstration of hand-written rules. It has no established clinical validity. Use only synthetic profiles and keep the development server local.
+## 📸 Screenshots
 
-## Team TechTogether
-
-Roshan Patil (team lead), Neha Chandele, Shreya Nikam and Bhagyashree Mistari.
-
-## Screenshots
 
 **1. Main Landing Page**
 <img width="1975" height="4300" alt="screencapture-127-0-0-1-8000-2025-10-05-19_54_47" src="https://github.com/user-attachments/assets/9e7a1af9-7345-41a0-b680-032ef5d4291a" />
@@ -108,3 +131,4 @@ Roshan Patil (team lead), Neha Chandele, Shreya Nikam and Bhagyashree Mistari.
 
 **5. User List Dashboard**
 <img width="823" height="884" alt="image" src="https://github.com/user-attachments/assets/cbe991d0-b802-4fa8-a7f5-500afce8bea3" />
+
